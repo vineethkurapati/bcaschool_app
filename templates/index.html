@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Brilliant Childrens Academy — Home{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-badge">Est. 2002</p>
+    <h1>Where Every Child<br/><span>Discovers Their Potential</span></h1>
+    <p class="hero-sub">Brilliant Childrens Academy provides world-class education from Primary to Senior Secondary, fostering academic excellence, character, and creativity in every student.</p>
+    <div class="hero-btns">
+      <a href="{{ url_for('admissions') }}" class="btn-primary">Apply for Admission</a>
+      <a href="{{ url_for('student_login') }}" class="btn-outline">Student Portal →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><strong>3,200+</strong><span>Students</span></div>
+      <div class="h-stat"><strong>150+</strong><span>Faculty</span></div>
+      <div class="h-stat"><strong>98%</strong><span>Board Result</span></div>
+      <div class="h-stat"><strong>40+</strong><span>Years Legacy</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card hc-1">🏆 Best Environment</div>
+    <div class="hero-card hc-2">📚 Smart Classrooms</div>
+    <div class="hero-card hc-3">⚽ 15+ Sports & Activities</div>
+    <div class="hero-blob"></div>
+  </div>
+</section>
+
+<!-- Features -->
+<section class="features-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Why choose us</p>
+      <h2>A Complete Learning Environment</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">📖</div>
+        <h3>Academic Excellence</h3>
+        <p>Consistently 98%+ board results across all grades with dedicated faculty and smart curriculum design.</p>
+      </div>
+      <!-- <div class="feat-card"> -->
+        <!-- <div class="feat-icon">🔬</div> -->
+        <!-- <h3>Modern Labs</h3> -->
+        <!-- <p>Physics, Chemistry, Biology, and Computer labs equipped with the latest instruments and technology.</p> -->
+      <!-- </div> -->
+      <div class="feat-card">
+        <div class="feat-icon">🎨</div>
+        <h3>Arts & Culture</h3>
+        <p>Music, dance, drama, and visual arts programmes to nurture every student's creative expression.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">⚽</div>
+        <h3>Sports & Fitness</h3>
+        <p>Olympic-size swimming pool, cricket ground, basketball courts, and coaching by professional athletes.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">💻</div>
+        <h3>Digital Learning</h3>
+        <p>Smart boards in every classroom, 1:1 tablet programme from Grade 6, and a dedicated coding curriculum.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🌱</div>
+        <h3>Holistic Growth</h3>
+        <p>Counselling, leadership programmes, community service, and character-building at the heart of school life.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Notice Board Preview -->
+<section class="notices-preview">
+  <div class="container notices-inner">
+    <div class="section-header left-align">
+      <p class="eyebrow">Stay informed</p>
+      <h2>Latest Notices</h2>
+    </div>
+    <div class="notice-cards">
+      {% for notice in notices %}
+      <div class="notice-card">
+        <span class="notice-tag tag-{{ notice.category.lower() }}">{{ notice.category }}</span>
+        <h4>{{ notice.title }}</h4>
+        <p>{{ notice.content[:100] }}…</p>
+        <span class="notice-date">{{ notice.created_at.strftime('%b %d, %Y') }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="notices-cta">
+      <a href="{{ url_for('noticeboard') }}" class="btn-outline">View All Notices →</a>
+    </div>
+  </div>
+</section>
+
+<!-- Grades Overview -->
+<section class="grades-section">
+  <div class="container">
+    <div class="section-header">
+      <p class="eyebrow">Academics</p>
+      <h2>Classes We Offer</h2>
+    </div>
+    <div class="grades-grid">
+      <div class="grade-card">
+        <span class="grade-emoji">🌱</span>
+        <h3>Primary</h3>
+        <p>Grade 1 – 5</p>
+        <ul><li>Foundational literacy & numeracy</li><li>EVS & general science</li><li>Arts, music & PE</li></ul>
+      </div>
+      <div class="grade-card">
+        <span class="grade-emoji">📐</span>
+        <h3>Middle School</h3>
+        <p>Grade 6 – 8</p>
+        <ul><li>Core sciences & mathematics</li><li>Social studies & languages</li><li>Introduction to coding</li></ul>
+      </div>
+      <div class="grade-card">
+        <span class="grade-emoji">🔭</span>
+        <h3>Secondary</h3>
+        <p>Grade 9 – 10</p>
+        <ul><li>CBSE Board preparation</li><li>Science, Commerce & Humanities</li><li>Competitive exam coaching</li></ul>
+      </div>
+      <div class="grade-card">
+        <span class="grade-emoji">🎓</span>
+        <h3>Senior Secondary</h3>
+        <p>Grade 11 – 12</p>
+        <ul><li>Science / Commerce / Arts streams</li><li>JEE & NEET foundation</li><li>Career & college counselling</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Banner -->
+<section class="cta-banner">
+  <div class="container cta-inner">
+    <div>
+      <h2>Admissions Open for 2026–27</h2>
+      <p>Limited seats available. Apply early to secure your child's future.</p>
+    </div>
+    <div class="cta-btns">
+      <a href="{{ url_for('admissions') }}" class="btn-primary">Apply Now</a>
+      <a href="{{ url_for('contact') }}" class="btn-white">Enquire</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

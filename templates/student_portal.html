@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}My Portal — Greenfield Academy{% endblock %}
+{% block content %}
+
+<section class="portal-section">
+  <div class="container">
+
+    <!-- Header -->
+    <div class="portal-header">
+      <div class="portal-avatar">{{ student.full_name[0] }}</div>
+      <div>
+        <h1>Welcome, {{ student.full_name }}!</h1>
+        <p>{{ student.grade }} &nbsp;·&nbsp; Roll No: {{ student.roll_number }} &nbsp;·&nbsp; {{ student.email }}</p>
+      </div>
+      <a href="{{ url_for('student_logout') }}" class="btn-outline-sm">Logout</a>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="portal-stats">
+      <div class="ps-card green">
+        <span class="ps-icon">📚</span>
+        <div><strong>{{ student.grade }}</strong><span>Current Grade</span></div>
+      </div>
+      <div class="ps-card blue">
+        <span class="ps-icon">🏷️</span>
+        <div><strong>{{ student.roll_number }}</strong><span>Roll Number</span></div>
+      </div>
+      <div class="ps-card purple">
+        <span class="ps-icon">📅</span>
+        <div><strong>{{ student.created_at.strftime('%b %Y') }}</strong><span>Enrolled Since</span></div>
+      </div>
+      <div class="ps-card orange">
+        <span class="ps-icon">⭐</span>
+        <div><strong>Active</strong><span>Account Status</span></div>
+      </div>
+    </div>
+
+    <div class="portal-grid">
+
+      <!-- Notices Panel -->
+      <div class="portal-panel">
+        <div class="panel-head">
+          <h2>📋 Latest Notices</h2>
+          <a href="{{ url_for('noticeboard') }}">View all →</a>
+        </div>
+        {% for n in notices %}
+        <div class="portal-notice">
+          <span class="notice-tag tag-{{ n.category.lower() }}">{{ n.category }}</span>
+          <p class="pn-title">{{ n.title }}</p>
+          <span class="pn-date">{{ n.created_at.strftime('%d %b') }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Right Column -->
+      <div class="portal-right">
+
+        <!-- Timetable (sample) -->
+        <div class="portal-panel">
+          <div class="panel-head"><h2>🗓️ Today's Schedule</h2></div>
+          <div class="timetable">
+            <div class="tt-row"><span class="tt-time">8:00</span><span class="tt-sub">Assembly</span></div>
+            <div class="tt-row"><span class="tt-time">8:30</span><span class="tt-sub">Mathematics</span></div>
+            <div class="tt-row"><span class="tt-time">9:30</span><span class="tt-sub">English Literature</span></div>
+            <div class="tt-row"><span class="tt-time">10:30</span><span class="tt-sub">Break ☕</span></div>
+            <div class="tt-row"><span class="tt-time">11:00</span><span class="tt-sub">Physics</span></div>
+            <div class="tt-row"><span class="tt-time">12:00</span><span class="tt-sub">Chemistry</span></div>
+            <div class="tt-row"><span class="tt-time">1:00</span><span class="tt-sub">Lunch 🍱</span></div>
+            <div class="tt-row"><span class="tt-time">1:45</span><span class="tt-sub">Computer Science</span></div>
+            <div class="tt-row"><span class="tt-time">2:45</span><span class="tt-sub">Physical Education</span></div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="portal-panel">
+          <div class="panel-head"><h2>🔗 Quick Links</h2></div>
+          <div class="quick-links">
+            <a href="{{ url_for('noticeboard') }}" class="ql-item">📋 Notice Board</a>
+            <a href="{{ url_for('gallery') }}" class="ql-item">🖼️ Gallery</a>
+            <a href="{{ url_for('admissions') }}" class="ql-item">📝 Admissions</a>
+            <a href="{{ url_for('contact') }}" class="ql-item">✉️ Contact School</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

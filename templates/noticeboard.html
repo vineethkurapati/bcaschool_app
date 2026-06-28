@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Notice Board — Greenfield Academy{% endblock %}
+{% block content %}
+
+<section class="page-hero">
+  <div class="container">
+    <p class="eyebrow">Stay updated</p>
+    <h1>📋 Notice Board</h1>
+    <p>All official announcements, exam schedules, events, and holiday notices in one place.</p>
+  </div>
+</section>
+
+<section class="container">
+  <!-- Filter Tabs -->
+  <div class="filter-tabs">
+    {% for cat in categories %}
+    <a href="{{ url_for('noticeboard', category=cat) }}"
+       class="filter-tab {% if active == cat %}active{% endif %}">{{ cat }}</a>
+    {% endfor %}
+  </div>
+
+  <!-- Notices Grid -->
+  {% if notices %}
+  <div class="notices-grid">
+    {% for notice in notices %}
+    <div class="nb-card">
+      <div class="nb-top">
+        <span class="notice-tag tag-{{ notice.category.lower() }}">{{ notice.category }}</span>
+        <span class="nb-date">{{ notice.created_at.strftime('%d %b %Y') }}</span>
+      </div>
+      <h3>{{ notice.title }}</h3>
+      <p>{{ notice.content }}</p>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <p>📭 No notices in this category yet.</p>
+  </div>
+  {% endif %}
+</section>
+
+{% endblock %}
