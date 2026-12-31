@@ -1,0 +1,59 @@
+{% extends "admission_base.html" %}
+{% block title %}Dashboard · BCA-admission-entry{% endblock %}
+{% block content %}
+<section class="page-shell dashboard-shell">
+  <div class="dashboard-heading">
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> {{ 'ADMIN WORKSPACE' if admin else 'FIELD TEAM WORKSPACE' }}</div>
+      <h1>Campaign <em>dashboard</em></h1>
+      <p>Track village visits and keep every admission enquiry in one place.</p>
+    </div>
+    <a class="button button-primary" href="{{ url_for('admission_new') }}">＋ New admission</a>
+  </div>
+
+  <div class="metric-grid">
+    <article class="metric-card metric-highlight"><div class="metric-icon">↗</div><span>Entries on selected day</span><strong>{{ records|length }}</strong><small>Admissions recorded for this campaign date</small></article>
+    <article class="metric-card"><div class="metric-icon metric-icon-accent">▦</div><span>Today's entries</span><strong>{{ today_total }}</strong><small>Across all villages</small></article>
+    <article class="metric-card"><div class="metric-icon metric-icon-sand">◷</div><span>All campaign entries</span><strong>{{ total }}</strong><small>Saved in this workspace</small></article>
+  </div>
+
+  <div class="records-panel">
+    <div class="records-heading">
+      <div><h2>Daily admissions</h2><p>Choose a date to review that day’s village visits.</p></div>
+      <form class="date-filter" method="get" action="{{ url_for('admission_dashboard') }}">
+        <label for="day">Campaign date</label>
+        <input id="day" type="date" name="day" value="{{ selected_day }}">
+        <button class="button button-secondary" type="submit">View day</button>
+      </form>
+    </div>
+    <div class="privacy-banner"><span class="privacy-shield">▣</span><span>{% if admin %}<strong>Admin view:</strong> parent mobile and Aadhaar details are visible to you.{% else %}<strong>Staff privacy:</strong> parent mobile and Aadhaar details are hidden in this view.{% endif %}</span></div>
+    {% if records %}
+      <div class="table-scroll">
+        <table class="admission-table">
+          <thead><tr><th>Student</th><th>Parent / guardian</th><th>Village</th><th>Present class</th>{% if admin %}<th>Parent mobile</th><th>Aadhaar</th>{% else %}<th>Private details</th>{% endif %}</tr></thead>
+          <tbody>
+            {% for row in records %}
+              {% set record = row.record %}
+              <tr>
+                <td><strong>{{ record.student_name }}</strong><small>{{ record.created_at.strftime('%I:%M %p') }}</small></td>
+                <td>{{ record.father_name }}<small>{{ record.mother_name }}</small></td>
+                <td><span class="village-tag">{{ record.village }}</span></td>
+                <td>{{ record.present_class }}</td>
+                {% if admin %}<td>{{ row.parent_mobile }}</td><td>{{ row.aadhaar or '—' }}</td>{% else %}<td><span class="hidden-value">Hidden from staff</span></td>{% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="empty-state"><span class="empty-icon">⌖</span><strong>No entries for this date yet</strong><p>Add an admission enquiry when your team visits a family.</p><a class="button button-primary" href="{{ url_for('admission_new') }}">Add first entry <span aria-hidden="true">→</span></a></div>
+    {% endif %}
+    {% if admin %}
+      <div class="records-footer">
+        <span>Excel export includes protected parent details. Store the downloaded file securely.</span>
+        <a class="button button-secondary" href="{{ url_for('admission_export', day=selected_day) }}">↓ Download day as Excel</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

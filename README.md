@@ -1,65 +1,54 @@
-# Greenfield Academy — Flask School Website
+# BCA-admission-entry
 
-A full-featured school website for Primary, Middle, and High School (Grade 1–12).
+A field-admissions workspace for Brilliant Children’s Academy’s village campaign. Staff can record admission enquiries by campaign date; administrators can review protected parent details and export a day’s entries to an Excel workbook.
 
-## Pages Included
-
-| Page | URL | Description |
-|---|---|---|
-| Home | `/` | Hero, features, notice preview, grades, CTA |
-| Admissions | `/admissions` | Process, dates, fees, documents, enquiry form |
-| Notice Board | `/noticeboard` | Filterable announcements (General/Exam/Event/Holiday) |
-| Gallery | `/gallery` | Filterable photo gallery (Sports/Academics/Events/Arts) |
-| Contact | `/contact` | Contact form + school info |
-| Student Login | `/portal/login` | Secure login |
-| Student Register | `/portal/register` | New student account |
-| Student Portal | `/portal` | Dashboard with notices, timetable, quick links |
-
-## Setup & Run
+## Run locally
 
 ```bash
-# 1. Create and activate virtual environment
-python -m venv venv
-source venv/bin/activate        # Windows: venv\Scripts\activate
-
-# 2. Install dependencies
+python -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
-# 3. Run the server
+# Create a private key once; reuse it every time you start the app.
+mkdir -p "$HOME/.config/bca-admission-entry"
+chmod 700 "$HOME/.config/bca-admission-entry"
+if [ ! -f "$HOME/.config/bca-admission-entry/app-secret" ]; then
+  umask 077
+  python -c 'import secrets; print(secrets.token_urlsafe(48))' > "$HOME/.config/bca-admission-entry/app-secret"
+fi
+export APP_SECRET_KEY="$(cat "$HOME/.config/bca-admission-entry/app-secret")"
 python app.py
 ```
 
-Open **http://localhost:5000**
+Open **http://localhost:5000**. The first administrator is created through **Create the initial administrator account** on the home page. Staff can create their own account using a mobile number and password. Admin and staff use separate sign-in modes.
 
-The database is created automatically with sample notices, gallery images, and a demo student account.
+The SQLite database is created in Flask’s `instance` directory. Keep `APP_SECRET_KEY` stable and private: it protects sessions and encrypts admission-account mobile numbers, parent mobile numbers, and Aadhaar values at rest. Changing or deleting the key without a planned key rotation makes existing encrypted values unreadable. Back up the database and the secret separately and securely.
 
-## Demo Login (Student Portal)
-- **Email:** student@school.edu  
-- **Password:** demo1234
+## Campaign workflow
 
-## Project Structure
+1. Sign in as staff or administrator and choose **New admission**.
+2. Enter the student’s name, parent names, parent mobile, village, present class, and campaign date. Aadhaar is optional; collect it only when necessary.
+3. Browse saved records by campaign date on the dashboard.
+4. Administrators can view parent mobile and Aadhaar details and download the selected date as an `.xlsx` workbook. Staff never receive decrypted values from the server.
 
-```
-school_app/
-├── app.py
-├── requirements.txt
-├── static/
-│   ├── css/style.css
-│   └── js/main.js
-└── templates/
-    ├── base.html
-    ├── index.html
-    ├── admissions.html
-    ├── noticeboard.html
-    ├── gallery.html
-    ├── contact.html
-    ├── student_login.html
-    ├── student_register.html
-    └── student_portal.html
+The workbook contains sensitive information; store and share it securely.
+
+## Tests
+
+```bash
+python -m unittest discover -s tests -v
 ```
 
-## Customisation Tips
-- Change school name/details in `base.html` and `app.py`
-- Add notices via the database or build an admin panel
-- Replace gallery emoji placeholders with real images using `<img>` tags
-- Set `SECRET_KEY` to a long random string before deploying
+## Account recovery
+
+SMS verification is not configured, so the forgot-password page directs users to a safe, administrator-managed reset rather than allowing an unverified password change. A trusted server operator can reset either account type:
+
+```bash
+flask --app app.py reset-admission-password --mobile 9876543210
+```
+
+The command prompts for a new password without echoing it. For production, configure HTTPS, set `APP_ENV=production` and a strong persistent `APP_SECRET_KEY`, restrict staff account creation as appropriate, and configure a verified SMS recovery provider before enabling self-service resets.
+
+## Existing school website
+
+The former school website home page is still available at `/school`; the root page now opens the admissions workspace.

@@ -1,0 +1,35 @@
+{% extends "admission_base.html" %}
+{% block title %}Account recovery · BCA-admission-entry{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> ACCOUNT RECOVERY</div>
+    <h1>We’ll help you<br><em>get back in.</em></h1>
+    <p>Choose your account type and submit your registered mobile number to start recovery.</p>
+    <a class="back-link" href="{{ url_for('admission_login', role=role) }}">← Back to {{ role }} sign in</a>
+  </div>
+  <div class="form-card">
+    <div class="form-card-heading">
+      <span class="form-symbol">?</span>
+      <span class="eyebrow">FORGOT PASSWORD</span>
+      <h2>Recover your account</h2>
+      <p>Enter the mobile number linked to your account.</p>
+    </div>
+    <div class="role-switch">
+      <a href="{{ url_for('admission_forgot_password', role='staff') }}" class="{{ 'selected' if role == 'staff' else '' }}">Staff</a>
+      <a href="{{ url_for('admission_forgot_password', role='admin') }}" class="{{ 'selected' if role == 'admin' else '' }}">Admin</a>
+    </div>
+    <form method="post" class="app-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="role" value="{{ role }}">
+      <label for="mobile">Registered mobile number</label>
+      <div class="input-wrap"><span class="input-prefix">＋</span><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your registered number" required></div>
+      <button class="button button-primary button-wide" type="submit">Request account recovery <span aria-hidden="true">→</span></button>
+    </form>
+    <div class="recovery-note">
+      <strong>For your account’s safety</strong>
+      <p>SMS verification is not configured yet. Ask the school administrator to reset your password. To recover the administrator account, run the password-reset command from the trusted server console.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

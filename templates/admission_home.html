@@ -1,0 +1,46 @@
+{% extends "admission_base.html" %}
+{% block title %}BCA-admission-entry · School campaign admissions{% endblock %}
+{% block content %}
+<section class="welcome-layout">
+  <div class="welcome-copy">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> FIELD ADMISSIONS · BCA</div>
+    <h1>Good admissions<br><em>start at the doorstep.</em></h1>
+    <p class="welcome-text">A simple, secure place for your school team to record new-admission enquiries village by village, keep the day’s work together, and prepare it for the office.</p>
+    <div class="welcome-actions">
+      <a class="button button-primary" href="{{ url_for('admission_login', role='staff') }}">Staff sign in <span aria-hidden="true">→</span></a>
+      <a class="button button-light" href="{{ url_for('admission_login', role='admin') }}">Admin sign in</a>
+    </div>
+    <div class="home-footnote">Parent contact and Aadhaar details are protected and restricted to administrators.</div>
+  </div>
+  <aside class="welcome-card">
+    <div class="card-topline"><span>CAMPAIGN WORKSPACE</span><span class="live-label"><i></i> READY</span></div>
+    <div class="village-art" aria-hidden="true">
+      <div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+      <div class="road"></div><div class="house house-one"></div><div class="house house-two"></div>
+      <div class="pin"><span>＋</span></div>
+    </div>
+    <div class="card-caption">
+      <div class="caption-icon">⌖</div>
+      <div><strong>Every village, one clear record</strong><span>Keep entries organized by campaign day.</span></div>
+    </div>
+    <div class="card-divider"></div>
+    <div class="privacy-row"><span class="privacy-icon">▣</span><span>Private details stay private</span><span class="privacy-check">✓</span></div>
+  </aside>
+</section>
+<section class="home-bottom">
+  <div class="home-step"><span class="step-number">01</span><div><strong>Visit villages</strong><small>Enter a student’s details as your team meets families.</small></div></div>
+  <span class="step-arrow">→</span>
+  <div class="home-step"><span class="step-number">02</span><div><strong>Save securely</strong><small>Entries remain available in the shared application.</small></div></div>
+  <span class="step-arrow">→</span>
+  <div class="home-step"><span class="step-number">03</span><div><strong>Export the day</strong><small>Admins download a date-specific Excel workbook.</small></div></div>
+</section>
+<div class="home-admin-note">
+  {% if not admin_exists %}
+    <span>First time setting up?</span>
+    <a href="{{ url_for('admin_setup') }}">Create the initial administrator account →</a>
+  {% else %}
+    <span>New to the campaign team?</span>
+    <a href="{{ url_for('staff_register') }}">Create a staff account →</a>
+  {% endif %}
+</div>
+{% endblock %}

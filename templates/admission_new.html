@@ -1,0 +1,40 @@
+{% extends "admission_base.html" %}
+{% block title %}New admission entry · BCA-admission-entry{% endblock %}
+{% block content %}
+<section class="page-shell">
+  <div class="page-heading">
+    <div>
+      <a class="back-link" href="{{ url_for('admission_dashboard') }}">← Back to dashboard</a>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> FIELD ENTRY</div>
+      <h1>New admission <em>enquiry</em></h1>
+      <p>Capture the student and family details for your village campaign.</p>
+    </div>
+    <div class="secure-badge"><span>▣</span> Private details are protected</div>
+  </div>
+  <form method="post" class="entry-card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="entry-section">
+      <div class="section-title"><span>01</span><div><h2>Student details</h2><p>Tell us who the admission enquiry is for.</p></div></div>
+      <div class="field-grid">
+        <div class="field"><label for="student_name">Student name <b>*</b></label><input id="student_name" name="student_name" maxlength="120" autocomplete="off" required placeholder="Full name"></div>
+        <div class="field"><label for="present_class">Present class <b>*</b></label><select id="present_class" name="present_class" required><option value="">Select current class</option>{% for grade in ['Pre-KG', 'LKG', 'UKG'] %}<option>{{ grade }}</option>{% endfor %}{% for grade in range(1, 13) %}<option>Class {{ grade }}</option>{% endfor %}</select></div>
+        <div class="field"><label for="village">Student village <b>*</b></label><input id="village" name="village" maxlength="120" required placeholder="Village name"></div>
+        <div class="field"><label for="campaign_day">Campaign date <b>*</b></label><input id="campaign_day" name="campaign_day" type="date" value="{{ today }}" required></div>
+      </div>
+    </div>
+    <div class="entry-section">
+      <div class="section-title"><span>02</span><div><h2>Parent / guardian</h2><p>Enter a parent or guardian’s contact details.</p></div></div>
+      <div class="field-grid">
+        <div class="field"><label for="father_name">Father name <b>*</b></label><input id="father_name" name="father_name" maxlength="120" required placeholder="Father’s full name"></div>
+        <div class="field"><label for="mother_name">Mother name <b>*</b></label><input id="mother_name" name="mother_name" maxlength="120" required placeholder="Mother’s full name"></div>
+        <div class="field"><label for="parent_mobile">Parent mobile number <b>*</b></label><input id="parent_mobile" name="parent_mobile" type="tel" inputmode="tel" maxlength="20" required placeholder="Mobile number"></div>
+        <div class="field"><label for="aadhaar">Aadhaar number <span class="optional">Optional</span></label><input id="aadhaar" name="aadhaar" type="password" inputmode="numeric" maxlength="12" pattern="[0-9]{12}" autocomplete="off" placeholder="12 digits, if required"><small>Only collect Aadhaar when necessary. It is encrypted and visible to admins only.</small></div>
+      </div>
+    </div>
+    <div class="entry-footer">
+      <span><b>*</b> Required fields · Parent mobile and Aadhaar are encrypted before storage.</span>
+      <button class="button button-primary" type="submit">Save admission <span aria-hidden="true">→</span></button>
+    </div>
+  </form>
+</section>
+{% endblock %}

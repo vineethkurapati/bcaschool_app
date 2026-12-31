@@ -1,0 +1,29 @@
+{% extends "admission_base.html" %}
+{% block title %}Create {{ role }} account · BCA-admission-entry{% endblock %}
+{% block content %}
+<section class="auth-layout">
+  <div class="auth-aside">
+    <div class="eyebrow"><span class="eyebrow-dot"></span> BCA ADMISSIONS</div>
+    <h1>{% if role == 'admin' %}Set up your<br><em>workspace.</em>{% else %}Join the<br><em>campaign team.</em>{% endif %}</h1>
+    <p>{% if role == 'admin' %}Create the first administrator account. This one-time setup is available only until an administrator has been created.{% else %}Create your staff sign-in using your mobile number. The administrator can access protected parent details.{% endif %}</p>
+    <a class="back-link" href="{{ url_for('index') }}">← Back to home</a>
+  </div>
+  <div class="form-card">
+    <div class="form-card-heading">
+      <span class="form-symbol">＋</span>
+      <span class="eyebrow">NEW ACCOUNT</span>
+      <h2>{% if role == 'admin' %}Create admin account{% else %}Staff registration{% endif %}</h2>
+      <p>Your mobile number will be your account ID.</p>
+    </div>
+    <form method="post" class="app-form account-form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <label for="mobile">Mobile number</label>
+      <div class="input-wrap"><span class="input-prefix">＋</span><input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="10–15 digits, with country code if needed" required></div>
+      <label for="password">Create password</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+      <button class="button button-primary button-wide" type="submit">Create account <span aria-hidden="true">→</span></button>
+    </form>
+    <p class="form-bottom">Already have an account? <a href="{{ url_for('admission_login', role=role) }}">Sign in</a></p>
+  </div>
+</section>
+{% endblock %}

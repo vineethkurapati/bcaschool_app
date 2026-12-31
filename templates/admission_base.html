@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#70283f">
+  <title>{% block title %}BCA-admission-entry{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admission.css', v='burgundy-1') }}">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="BCA admission entry home">
+      <span class="brand-mark">B</span>
+      <span><strong>BCA-admission-entry</strong><small>Brilliant Children’s Academy</small></span>
+    </a>
+    {% if admission_user %}
+      <nav class="top-nav" aria-label="Main navigation">
+        <a href="{{ url_for('admission_dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('admission_new') }}" class="nav-add">＋ New entry</a>
+        <span class="user-chip"><span class="status-dot"></span>{{ admission_role|title }}</span>
+        <form action="{{ url_for('admission_logout') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+          <button class="nav-logout" type="submit">Sign out</button>
+        </form>
+      </nav>
+    {% endif %}
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-stack" role="status">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">
+            <span>{{ message }}</span>
+            <button type="button" aria-label="Dismiss notification" onclick="this.parentElement.remove()">×</button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>{% block content %}{% endblock %}</main>
+  <footer class="app-footer">
+    <span>BCA-admission-entry</span>
+    <span>School campaign admissions · Private by design</span>
+  </footer>
+</body>
+</html>
